@@ -766,6 +766,17 @@ require('lazy').setup({
         -- biome.json{,c}가 있는 프로젝트에서만 biome 실행.
         -- 없으면 skip → 목록상 다음 포매터(prettierd/prettier)가 .prettierrc를 존중.
         biome = { require_cwd = true },
+        -- markdownlint-cli는 cwd에서만 .markdownlint.*를 찾으므로 설정 파일이 있는 디렉터리에서 실행.
+        markdownlint = {
+          cwd = function(_, ctx) return vim.fs.root(ctx.dirname, { '.markdownlint.json', '.markdownlint.jsonc', '.markdownlint.yaml', '.markdownlint.yml', '.markdownlintrc' }) end,
+        },
+        -- prettier는 cwd의 .prettierignore만 읽는데, conform 기본 cwd 탐색은 .prettierignore를 보지 않음.
+        prettierd = {
+          cwd = function(self, ctx) return vim.fs.root(ctx.dirname, '.prettierignore') or require('conform.formatters.prettierd').cwd(self, ctx) end,
+        },
+        prettier = {
+          cwd = function(self, ctx) return vim.fs.root(ctx.dirname, '.prettierignore') or require('conform.formatters.prettierd').cwd(self, ctx) end,
+        },
       },
       formatters_by_ft = {
         lua = { 'stylua' },

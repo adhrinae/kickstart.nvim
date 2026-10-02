@@ -17,6 +17,16 @@ return {
       typescriptreact = { 'eslint_d', 'biomejs' },
     }
 
+    -- markdownlint-cli only reads .markdownlint.* from its cwd, so run it from the nearest dir that has one
+    local markdownlint = require 'lint.linters.markdownlint'
+    lint.linters.markdownlint = function()
+      local root = vim.fs.root(0, { '.markdownlint.json', '.markdownlint.jsonc', '.markdownlint.yaml', '.markdownlint.yml', '.markdownlintrc' })
+      return vim.tbl_extend('force', markdownlint, { cwd = root })
+    end
+
+    -- Keep markdownlint signs and floats, but hide its end-of-line text
+    vim.diagnostic.config({ virtual_text = false }, lint.get_namespace 'markdownlint')
+
     -- To allow other plugins to add linters to require('lint').linters_by_ft,
     -- instead set linters_by_ft like this:
     -- lint.linters_by_ft = lint.linters_by_ft or {}
