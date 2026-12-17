@@ -101,6 +101,13 @@ Leader key: `<Space>`
 | `<leader>th` | Toggle inlay hints (파라미터명, 타입, 반환타입 등) |
 | `<leader>td` | Toggle diagnostic virtual text (인라인 에러 메시지) |
 
+**Markdown Preview (markview.nvim)**
+
+| Key | Action |
+|-----|--------|
+| `<leader>tp` | Toggle preview for current buffer |
+| `<leader>tm` | Toggle hybrid mode for current buffer |
+
 **File Tree (Neo-tree)**
 
 | Key | Action |
