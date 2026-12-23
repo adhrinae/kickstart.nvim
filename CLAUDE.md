@@ -80,10 +80,7 @@ npm install -g neovim
 python3 -m venv ~/.local/share/nvim/python-provider
 ~/.local/share/nvim/python-provider/bin/python -m pip install --upgrade pynvim
 
-# 3. Mason이 관리하지 않는 글로벌 도구
-npm install -g markdownlint-cli
-
-# 4. Neovim 실행 (플러그인 자동 설치)
+# 3. Neovim 실행 (플러그인 자동 설치)
 nvim
 ```
 

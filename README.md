@@ -15,9 +15,6 @@ brew install tree-sitter-cli
 npm install -g neovim
 python3 -m venv ~/.local/share/nvim/python-provider
 ~/.local/share/nvim/python-provider/bin/python -m pip install --upgrade pynvim
-
-# Linters (not managed by Mason)
-npm install -g markdownlint-cli
 ```
 
 The config automatically uses `~/.local/share/nvim/python-provider/bin/python`
@@ -169,7 +166,7 @@ Update system dependencies and providers separately:
 
 ```sh
 brew upgrade neovim ripgrep fd tree-sitter-cli
-npm install -g neovim markdownlint-cli
+npm install -g neovim
 ~/.local/share/nvim/python-provider/bin/python -m pip install --upgrade pynvim
 ```
 

@@ -721,6 +721,7 @@ require('lazy').setup({
         'prettierd', -- Fast prettier daemon (JS/TS/JSON/CSS/HTML/YAML formatter)
         'biome', -- Fast JS/TS linter+formatter (used when biome.json exists)
         'eslint_d', -- Fast eslint daemon (used when eslint config exists)
+        'markdownlint', -- Markdown linter+formatter (npm -g installs vanish when mise switches node versions)
       })
 
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
